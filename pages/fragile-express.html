@@ -3,303 +3,395 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Сервис доставки</title>
+	<title>Fragile Express — доставка хрупких посылок</title>
+	<meta name="description" content="Кейс Ильи Калинина: сервис доставки хрупких посылок, где цена не меняется при сдаче. Бенчмарки, прототип, UX-тест на пяти людях и правки по его итогам.">
 	<link rel="icon" type="image/x-icon" href="../images/common/favicon.png">
 	<link rel="shortcut icon" href="../images/common/favicon.png" type="image/x-icon">
 	<link rel="apple-touch-icon" sizes="180x180" href="../images/common/apple-touch-icon.png">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
-  	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-  	<link rel="stylesheet" href="../css/main.css">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="../css/main.css">
+	<style>
+		/* Стили только для этого кейса */
+		.fe-lead { font-size: 26px; font-weight: 400; color: #202020; line-height: 1.35; max-width: 950px; margin: 0 0 40px; }
+		.fe-goal { border-left: 3px solid #d10000; padding: 4px 0 4px 20px; }
+		.fe-goal p { margin: 0; }
+		.fe-table { width: 100%; max-width: 950px; border-collapse: collapse; font-size: 18px; font-weight: 300; color: #333; margin: 0 0 15px; }
+		.fe-table th { text-align: left; font-size: 14px; font-weight: 400; color: #888; padding: 0 16px 10px 0; border-bottom: 1px solid #202020; }
+		.fe-table td { padding: 14px 16px 14px 0; border-bottom: 1px solid rgba(0,0,0,.15); vertical-align: top; }
+		.fe-table td:first-child { font-weight: 500; color: #202020; white-space: nowrap; }
+		.fe-yes { color: #1a7f37; font-weight: 400; white-space: nowrap; }
+		.fe-no { color: #d10000; font-weight: 400; white-space: nowrap; }
+		.fe-half { color: #9a6700; font-weight: 400; white-space: nowrap; }
+		.fe-note { font-size: 16px; font-weight: 300; color: #888; max-width: 950px; margin: 0 0 40px; }
+		.fe-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 950px; margin: 0 0 40px; }
+		.fe-stat-num { font-size: 50px; font-weight: 600; line-height: 1; }
+		.fe-stat-label { font-size: 16px; font-weight: 300; color: #555; margin-top: 8px; }
+		.fe-quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 40px; max-width: 950px; margin: 0 0 50px; }
+		.fe-quote { margin: 0; font-size: 22px; font-weight: 400; line-height: 1.35; }
+		.fe-quote cite { display: block; font-style: normal; font-size: 16px; font-weight: 300; color: #888; margin-top: 8px; }
+		.fe-fix { max-width: 950px; margin: 0 0 25px; font-size: 20px; font-weight: 300; color: #333; }
+		.fe-fix dt { font-size: 14px; color: #d10000; margin-top: 14px; }
+		.fe-fix dd { margin: 4px 0 0; }
+		.fe-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+		.fe-ba-label { font-size: 14px; color: #888; margin: 0 0 8px; }
+		.fe-ba .work-thumb { background: #fff; }
+		.fe-narrow { max-width: 620px; }
+		.fe-mt { margin-top: 30px; }
+		.fe-tall { height: 600px; }
+		.fe-video { max-width: 950px; margin-top: 10px; }
+		.fe-video video { width: 100%; height: auto; display: block; background: #141414; }
+		@media (max-width: 900px) {
+			.fe-stats { grid-template-columns: 1fr 1fr; }
+			.fe-quotes, .fe-ba { grid-template-columns: 1fr; }
+			.fe-lead { font-size: 22px; }
+			.fe-table { font-size: 16px; }
+			.fe-table td:first-child { white-space: normal; }
+		}
+		@media (max-width: 600px) {
+			.fe-tall { height: 420px; }
+			.fe-stat-num { font-size: 40px; }
+			.step-heading { font-size: 30px; hyphens: auto; overflow-wrap: break-word; }
+		}
+	</style>
 </head>
 <body>
-	<div class="page">
-		<div class="container work-container">
-			<nav class="project-page-nav">
-				<a href="../index.html#web" class="project-page-nav-link">← Все проекты</a>
-			</nav>
-			<div class="project-main">
-				<p class="heading-badge">UX / UI DESIGN — 2024</p>
-				<h1 class="project-title">FRAGILE EXPRESS</h1>
-				<span class="subheading">Сервис доставки хрупких посылок по&nbsp;России.
-					Курсовая первой ступени Школы Бюро Горбунова — расширенная до&nbsp;полного продукта.</span>
-				<div class="meta">
-					<div class="meta-item">
-						<span class="meta-label">Роль</span>
-						<span class="meta-val">UX/UI дизайнер (соло)</span>
-					</div>
-					<div class="meta-item">
-						<span class="meta-label">Задание</span>
-						<span class="meta-val">4 ключевых экрана</span>
-					</div>
-					<div class="meta-item">
-						<span class="meta-label">Сделано</span>
-						<span class="meta-val">Полный сервис</span>
-					</div>
-					<div class="meta-item">
-						<span class="meta-label">Инструменты</span>
-						<span class="meta-val">Figma</span>
-					</div>
+<div class="page">
+	<div class="container work-container">
+		<nav class="project-page-nav">
+			<a href="../index.html#web" class="project-page-nav-link">← Все проекты</a>
+		</nav>
+		<div class="project-main">
+			<p class="heading-badge">ПРОДУКТОВЫЙ ДИЗАЙН&nbsp;— 2024, ПЕРЕРАБОТКА 2026</p>
+			<h1 class="project-title">FRAGILE EXPRESS</h1>
+			<span class="subheading">Сервис доставки хрупких посылок, где цена не&nbsp;меняется при сдаче. Курсовую Школы Бюро Горбунова я&nbsp;довёл до&nbsp;проверенного продукта: исследовал конкурентов, собрал прототип, протестировал его на&nbsp;пяти людях и&nbsp;поправил по&nbsp;итогам.</span>
+			<div class="meta">
+				<div class="meta-item">
+					<span class="meta-label">Роль</span>
+					<span class="meta-val">Продуктовый дизайнер, соло</span>
 				</div>
-				<div class="work-thumb-wrap img-border mt50">
-					<img src="../images/fragile/main.webp" class="work-thumb" alt="FE главная страница">
+				<div class="meta-item">
+					<span class="meta-label">Исследование</span>
+					<span class="meta-val">3 бенчмарка, отзывы</span>
 				</div>
-				<p class="image-caption">Главная страница сервиса</p>
-
-				<p class="stepheading-badge">КОНТЕКСТ</p>
-				<h2 class="step-heading">Доставка хрупкого — это&nbsp;сценарий с&nbsp;тревогой внутри</h2>
-				<div class="step-desc">
-					<p>Человек отправляет что-то&nbsp;ценное: технику, стекло, подарок. Он&nbsp;не&nbsp;контролирует процесс и&nbsp;не&nbsp;понимает,
-						что&nbsp;происходит с&nbsp;посылкой после того, как&nbsp;отдал её курьеру. Существующие сервисы усиливают эту&nbsp;тревогу:
-						стоимость неизвестна до&nbsp;последнего экрана, способы доставки объясняются плохо, ошибки в&nbsp;форме сбивают с&nbsp;шага.</p>
-					<p>Задача была не&nbsp;просто оцифровать логистику — а&nbsp;убрать тревогу на&nbsp;каждом шаге.</p>
+				<div class="meta-item">
+					<span class="meta-label">Проверка</span>
+					<span class="meta-val">5 UX-интервью</span>
 				</div>
-
-				<p class="stepheading-badge">ЧТО Я СПРОЕКТИРОВАЛ</p>
-				<h2 class="step-heading">Задание — четыре экрана. Я сделал полный сервис</h2>
-				<div class="step-desc">
-					<p>Не потому что&nbsp;нужно было&nbsp;показать объём. А&nbsp;потому&nbsp;что&nbsp;четыре экрана без&nbsp;контекста — это&nbsp;иллюзия продукта.
-						Настоящие UX-решения живут в&nbsp;переходах, состояниях и&nbsp;крайних случаях.</p>
-					<p>Я начал с&nbsp;пользовательского сценария целиком — от&nbsp;«хочу отправить» до&nbsp;«посылка доставлена».
-						Только после этого стало понятно, где&nbsp;у&nbsp;человека возникает тревога: на&nbsp;этапе расчёта,
-						когда&nbsp;цена появляется только в&nbsp;конце, и&nbsp;в&nbsp;момент ошибки, когда&nbsp;интерфейс просто замирает.</p>
+				<div class="meta-item">
+					<span class="meta-label">Инструменты</span>
+					<span class="meta-val">Figma</span>
 				</div>
-				<div class="flow-scroll">
-					<img src="../images/fragile/flow.webp" class="flow-image" alt="FE пользовательский флоу">
-				</div>
-				<p class="image-caption">Полный пользовательский флоу. Пять этапов — от&nbsp;расчёта до&nbsp;получения. Каждый этап имеет альтернативные ветки и&nbsp;состояния ошибок.</p>
-
-				<p class="stepheading-badge">КЛЮЧЕВЫЕ РЕШЕНИЯ</p>
-				<h2 class="step-heading">Пять решений, которые считаю самыми важными</h2>
-				<div class="step-desc">
-					<p class="stepheading-badge">01</p>
-					<p class="p-heading">Прозрачный расчёт стоимости</p>
-					<p><span class="p-accent">Проблема.</span> В большинстве сервисов цена появляется в&nbsp;конце оформления — после того, как&nbsp;пользователь
-						уже&nbsp;потратил время на&nbsp;заполнение данных. Это нечестно и&nbsp;создаёт ощущение ловушки.</p>
-					<p><span class="p-accent">Решение.</span> Расчёт стоимости — первый шаг, а&nbsp;не&nbsp;последний. Пользователь видит цену до&nbsp;того, как&nbsp;начал оформление.
-						И&nbsp;видит, из&nbsp;чего она&nbsp;складывается: базовый тариф, расстояние, доплата за&nbsp;хрупкий груз.</p>
-					<p>Разбивка стоимости — это&nbsp;не&nbsp;просто информация. Это&nbsp;доверие. Человек понимает, что&nbsp;его&nbsp;не&nbsp;обманывают.</p>
-				</div>
-				<div class="work-thumb-wrap img-border">
-					<img src="../images/fragile/result.webp" class="work-thumb" alt="FE результат расчёта">
-				</div>
-				<p class="image-caption">Стоимость разбита на&nbsp;составляющие: базовый тариф, расстояние, доплата за&nbsp;хрупкий груз. Пользователь понимает за&nbsp;что&nbsp;платит — до&nbsp;того&nbsp;как&nbsp;начал оформление.</p>
-				<div class="step-desc">
-					<p>Альтернатива — показывать только итоговую цену. Проще в&nbsp;реализации, но&nbsp;убивает доверие.
-						Решил в&nbsp;пользу прозрачности, даже&nbsp;если&nbsp;это&nbsp;усложняет интерфейс.</p>
-				</div>
-
-				<div class="step-desc">
-					<p class="stepheading-badge">02</p>
-					<p class="p-heading">Состояния расчёта как часть UX</p>
-					<p><span class="p-accent">Проблема.</span> Состояния — загрузка, ошибка, недоступность курьера — обычно делаются в&nbsp;последний момент как&nbsp;технический минимум.
-						Пользователь видит пустой экран или&nbsp;непонятное сообщение и&nbsp;не&nbsp;знает что&nbsp;делать.</p>
-					<p><span class="p-accent">Решение.</span> Я спроектировал четыре состояния расчёта отдельно, как&nbsp;самостоятельные экраны. Каждое объясняет, что&nbsp;происходит и&nbsp;что&nbsp;делать дальше.
-						Особенно важно состояние «курьерская доставка недоступна в вашем районе» — пользователь не&nbsp;теряется, а&nbsp;видит альтернативу прямо здесь.</p>
-				</div>
-				<div class="flow-scroll">
-					<img src="../images/fragile/calc-states.webp" class="flow-image" alt="FE состояния расчёта">
-				</div>
-				<p class="image-caption">Четыре состояния одного экрана: загрузка, пересчёт, ошибка сервиса, недоступность курьера в&nbsp;районе.
-					Последнее — самое важное: вместо тупика пользователь видит альтернативу.</p>
-				<div class="step-desc">
-					<p>Ошибки не&nbsp;должны разрывать сценарий. Они должны его&nbsp;продолжать.</p>
-				</div>
-
-				<div class="step-desc">
-					<p class="stepheading-badge">03</p>
-					<p class="p-heading">Разветвлённый сценарий отправки без&nbsp;потери ориентации</p>
-					<p><span class="p-accent">Проблема.</span> Сервис поддерживает четыре комбинации: курьер забирает / сдаёшь в&nbsp;ПВЗ — и&nbsp;курьер доставляет / забираешь в&nbsp;ПВЗ.
-						Это разные флоу с&nbsp;разными данными и&nbsp;разными картами. Легко запутаться, в&nbsp;каком сценарии ты&nbsp;находишься.</p>
-					<p><span class="p-accent">Решение.</span> Выбор способа отправки и&nbsp;получения — отдельный экран с&nbsp;явным переключением. После выбора интерфейс адаптируется:
-						показывает нужные поля, нужную карту, нужные подсказки. Пользователь всегда видит, что&nbsp;выбрал, и&nbsp;может изменить.</p>
-				</div>
-				<div class="works-grid">
-					<div class="work-thumb-wrap">
-						<img src="../images/fragile/checkout-c.webp" class="work-thumb img-border" alt="FE отправка курьером">
-						<p class="image-caption">Сценарий с&nbsp;курьером: форма разделена на&nbsp;три логических блока — отправитель, получатель, параметры.
-							Меньше полей на&nbsp;экране одновременно — меньше когнитивной нагрузки.</p>
-					</div>
-					<div class="work-thumb-wrap">
-						<img src="../images/fragile/checkout-point.webp" class="work-thumb img-border" alt="FE отправка из ПВЗ">
-						<p class="image-caption">Тот же шаг оформления, но&nbsp;для&nbsp;сценария с&nbsp;пунктом выдачи. Карта и&nbsp;список отделений заменяют
-							поле адреса доставки. Интерфейс адаптируется к сценарию, а&nbsp;не&nbsp;заставляет пользователя адаптироваться к&nbsp;интерфейсу.</p>
-					</div>
-				</div>
-				<div class="step-desc">
-					<p>Форма разделена на&nbsp;логические блоки: отправитель, получатель, параметры доставки.
-						Каждый блок — отдельный шаг в&nbsp;голове пользователя. Меньше полей на&nbsp;экране — меньше тревоги.</p>
-				</div>
-
-				<div class="step-desc">
-					<p class="stepheading-badge">04</p>
-					<p class="p-heading">Адресная книга и&nbsp;автоподбор</p>
-					<p><span class="p-accent">Проблема.</span> Повторная отправка — частый сценарий. Человек регулярно отправляет посылки одним и&nbsp;тем&nbsp;же&nbsp;получателям.
-						Каждый раз заново вводить адрес — это&nbsp;потерянное время и&nbsp;раздражение.</p>
-					<p><span class="p-accent">Решение.</span> Адресная книга с&nbsp;сохранёнными адресами доступна прямо из&nbsp;поля ввода. Автоподбор адреса работает
-						с&nbsp;первого символа. При повторной отправке система предлагает подставить данные из&nbsp;предыдущего заказа.</p>
-				</div>
-				<div class="work-thumb-wrap img-border">
-					<img src="../images/fragile/address-book.webp" class="work-thumb" alt="FE адресная книга и автоподбор">
-				</div>
-				<p class="image-caption">Адресная книга открывается прямо из&nbsp;поля ввода. Сохранённые адреса доступны в&nbsp;один клик — повторная отправка не&nbsp;требует заполнения формы заново.</p>
-				<div class="step-desc">
-					<p>Это небольшое решение, но&nbsp;оно&nbsp;меняет ощущение от&nbsp;повторного использования сервиса.
-						Второй заказ оформляется вдвое быстрее первого.</p>
-				</div>
-
-				<div class="step-desc">
-					<p class="stepheading-badge">05</p>
-					<p class="p-heading">Состояния формы без&nbsp;разрыва сценария</p>
-					<p><span class="p-accent">Проблема.</span> Ошибки валидации — самый болезненный момент в&nbsp;любой форме. Пользователь заполнил всё,
-						нажал "Далее" — и&nbsp;видит красные поля. Часто непонятно, что&nbsp;именно не&nbsp;так, и&nbsp;где&nbsp;искать проблему.</p>
-					<p><span class="p-accent">Решение.</span> Ошибки появляются рядом с&nbsp;полем сразу после потери фокуса — не&nbsp;после отправки формы. Каждое сообщение объясняет конкретно: не&nbsp;«неверный формат», а «введите номер в формате +7 (XXX) XXX-XX-XX».
-						Отдельно обработаны нестандартные случаи: адрес не&nbsp;найден, нет&nbsp;доступных временных слотов, нет&nbsp;ПВЗ поблизости.</p>
-				</div>
-				<div class="works-grid">
-					<div class="work-thumb-wrap img-border">
-						<img src="../images/fragile/checkout-error.webp" class="work-thumb" alt="FE состояния формы и ошибки">
-						<p class="image-caption"></p>
-					</div>
-					<div class="work-thumb-wrap img-border">
-						<img src="../images/fragile/checkout-no-point.webp" class="work-thumb" alt="FE состояния формы и ошибки">
-						<p class="image-caption"></p>
-					</div>
-				</div>
-				<div class="flow-scroll">
-					<img src="../images/fragile/form-states.webp" class="flow-image" alt="FE состояния формы и ошибки">
-				</div>
-				<p class="image-caption">Ошибки появляются сразу после потери фокуса, а&nbsp;не&nbsp;после отправки формы.
-					Каждое сообщение объясняет конкретно, что&nbsp;не&nbsp;так&nbsp;и&nbsp;как&nbsp;исправить.
-					Отдельно обработаны нестандартные случаи — нет&nbsp;ПВЗ рядом, нет&nbsp;свободных слотов.</p>
-
-				<p class="stepheading-badge">ОПЛАТА</p>
-				<h2 class="step-heading">Всё в одном контексте</h2>
-				<div class="step-desc">
-					<p>Экран оплаты собирает итоговую сумму, детали заказа и&nbsp;способы оплаты вместе. Пользователю не&nbsp;нужно
-						возвращаться назад, чтобы&nbsp;что-то&nbsp;проверить. При&nbsp;ошибке оплаты данные заказа не&nbsp;теряются —
-						можно попробовать снова или&nbsp;выбрать другой способ.</p>
-				</div>
-				<div class="work-thumb-wrap img-border">
-					<img src="../images/fragile/payment.webp" class="work-thumb" alt="FE экран оплаты">
-				</div>
-				<p class="image-caption">Итоговая сумма, детали заказа и&nbsp;способы оплаты — в&nbsp;одном контексте.
-					Пользователю не&nbsp;нужно возвращаться назад, чтобы&nbsp;проверить данные перед оплатой.</p>
-				<div class="step-desc">
-					<p>Отдельно спроектированы два критических состояния: обработка платежа и&nbsp;ошибка оплаты.
-						При ошибке пользователь может попробовать снова или&nbsp;выбрать другой способ — не&nbsp;теряя данные заказа.</p>
-				</div>
-				<div class="works-grid">
-					<div class="work-thumb-wrap">
-						<img src="../images/fragile/payment-loading.webp" class="work-thumb img-border" alt="FE состояния экрана оплаты">
-					</div>
-					<div class="work-thumb-wrap">
-						<img src="../images/fragile/payment-error.webp" class="work-thumb img-border" alt="FE состояния экрана оплаты">
-					</div>
-				</div>
-				<p class="image-caption">Два критических состояния оплаты. При ошибке пользователь не&nbsp;теряет
-					данные заказа — он&nbsp;может попробовать снова или&nbsp;выбрать другой способ оплаты без&nbsp;возврата к&nbsp;началу.</p>
-
-				<p class="stepheading-badge">ПОСЛЕ ОПЛАТЫ → ТРЕКИНГ → ЛИЧНЫЙ КАБИНЕТ</p>
-				<h2 class="step-heading">Тревога не заканчивается после оплаты</h2>
-				<div class="step-desc">
-					<p>Экран подтверждения отвечает на&nbsp;главный вопрос: что&nbsp;будет дальше?
-						Дата забора, ожидаемая дата доставки, следующие шаги — всё&nbsp;на&nbsp;одном экране.</p>
-					<p>Экран трекинга показывает маршрут целиком, а&nbsp;не&nbsp;только точку, где&nbsp;посылка сейчас.
-						Главное решение в&nbsp;личном кабинете — повтор отправки одной кнопкой: система подставляет все&nbsp;данные
-						из&nbsp;предыдущего заказа.</p>
-				</div>
-				<div class="work-thumb-wrap img-border">
-					<img src="../images/fragile/success.webp" class="work-thumb" alt="FE успешная оплата">
-				</div>
-				<p class="image-caption">Экран после оплаты отвечает не&nbsp;на&nbsp;вопрос "что произошло", а&nbsp;на&nbsp;вопрос «что будет дальше»: дата забора, ожидаемая дата доставки, следующие шаги.</p>
-				<div class="work-thumb-wrap img-border">
-					<img src="../images/fragile/track.webp" class="work-thumb" alt="FE отслеживание посылки">
-				</div>
-				<p class="image-caption">Трекинг показывает не&nbsp;только текущий статус, но&nbsp;и&nbsp;историю изменений.
-					Пользователь видит маршрут целиком, а&nbsp;не&nbsp;только точку, где&nbsp;посылка сейчас.</p>
-
-				<p class="stepheading-badge">ЛИЧНЫЙ КАБИНЕТ</p>
-				<h2 class="step-heading">Пространство для повторных сценариев</h2>
-				<div class="step-desc">
-					<p>Текущие и&nbsp;прошлые отправления, детали каждого заказа, сохранённые адреса, способы оплаты.</p>
-					<p>Главное решение здесь — повтор отправки одной кнопкой. Система подставляет маршрут,
-						данные отправителя и&nbsp;получателя из&nbsp;предыдущего заказа. Пользователь проверяет и&nbsp;подтверждает — не&nbsp;заполняет заново.</p>
-				</div>
-				<div class="works-grid">
-					<div class="work-thumb-wrap">
-						<img src="../images/fragile/my-packs.webp" class="work-thumb img-border" alt="FE личный кабинет">
-						<p class="image-caption">Список отправлений с&nbsp;текущими статусами. Активные заказы — вверху, завершённые — в&nbsp;истории.
-							Быстрый доступ к&nbsp;трекингу прямо из&nbsp;списка.</p>
-					</div>
-					<div class="work-thumb-wrap">
-						<img src="../images/fragile/pack-details.webp" class="work-thumb img-border" alt="FE личный кабинет">
-						<p class="image-caption">Детальная страница заказа: маршрут, параметры посылки, история статусов, кнопки действий.
-							Отмена доступна только пока курьер не&nbsp;выехал — это&nbsp;обозначено явно.</p>
-					</div>
-				</div>
-				<div class="work-thumb-wrap img-border">
-					<img src="../images/fragile/repeat-send.webp" class="work-thumb" alt="FE повторить отправку">
-				</div>
-				<p class="image-caption">При повторе заказа система подставляет маршрут и&nbsp;данные из&nbsp;предыдущей отправки.
-					Пользователь проверяет и&nbsp;подтверждает — второй заказ занимает вдвое меньше времени, чем&nbsp;первый.</p>
-
-				<p class="stepheading-badge">ОТМЕНА ЗАКАЗА</p>
-				<h2 class="step-heading">Деструктивные действия требуют отдельного внимания</h2>
-				<div class="step-desc">
-					<p>Пользователь должен понимать последствия до&nbsp;того, как&nbsp;сделал действие — не&nbsp;после.
-						Поэтому перед отменой появляется подтверждение с&nbsp;условиями возврата средств.</p>
-				</div>
-				<div class="works-grid">
-					<div class="work-thumb-wrap">
-						<img src="../images/fragile/cancel-modal.webp" class="work-thumb img-border" alt="FE модальное окно отмены">
-						<p class="image-caption">Деструктивное действие требует подтверждения. Модальное окно показывает условия возврата до&nbsp;того, как пользователь нажал &laquo;отменить&raquo;&nbsp;&mdash; не&nbsp;после.</p>
-					</div>
-					<div class="work-thumb-wrap">
-						<img src="../images/fragile/cancelled.webp" class="work-thumb img-border" alt="FE отправка отменена">
-						<p class="image-caption"></p>
-					</div>
-				</div>
-
-				<p class="stepheading-badge">ДИЗАЙН СИСТЕМА</p>
-				<h2 class="step-heading">Один компонент — одно поведение</h2>
-				<div class="step-desc">
-					<p>Все компоненты построены на&nbsp;единой системе: цвета, типографика, состояния, отступы.
-						Зафиксировал всё&nbsp;до&nbsp;начала работы над&nbsp;экранами — это&nbsp;позволило сохранить последовательность на&nbsp;всех этапах флоу.</p>
-				</div>
-				<div class="works-grid">
-					<div class="work-thumb-wrap">
-						<img src="../images/fragile/design-sys.webp" class="work-thumb img-border" alt="FE дизайн система">
-						<p class="image-caption">Цветовая система и типографика</p>
-					</div>
-					<div class="work-thumb-wrap">
-						<img src="../images/fragile/components.webp" class="work-thumb img-border" alt="FE дизайн система">
-						<p class="image-caption">Переиспользуемые компоненты: поля, кнопки, статусы</p>
-					</div>
-				</div>
-
-				<p class="stepheading-badge">ЧТО ПОЛУЧИЛОСЬ</p>
-				<h2 class="step-heading">UX-качество живёт не в основных экранах</h2>
-				<div class="step-desc">
-					<p>Курсовое задание — четыре экрана. Я&nbsp;сделал полный сервис, потому&nbsp;что&nbsp;четыре экрана без&nbsp;состояний,
-						ошибок и&nbsp;повторных сценариев — это&nbsp;не&nbsp;продукт.</p>
-					<p>Главное, что&nbsp;понял в&nbsp;этом проекте: UX-качество живёт в&nbsp;том, что&nbsp;происходит, когда&nbsp;что-то&nbsp;идёт не&nbsp;так.
-						Состояния ошибок, крайние случаи, повторные сценарии — это&nbsp;и&nbsp;есть&nbsp;настоящий дизайн.</p>
-				</div>
-
-				<h2 class="step-heading">Несколько вещей, которые сделал бы иначе</h2>
-				<div class="step-desc">
-					<p><span class="p-accent">Онбординг. </span>Я&nbsp;не&nbsp;спроектировал первый запуск для нового пользователя. Как человек узнаёт о&nbsp;сервисе? Как регистрируется? Этот флоу остался за&nbsp;кадром.</p>
-					<p><span class="p-accent">Исследование. </span>Сервис спроектирован на&nbsp;основе анализа существующих решений и&nbsp;здравого смысла&nbsp;&mdash; без&nbsp;пользовательских интервью. В&nbsp;реальном проекте это&nbsp;первое, что&nbsp;нужно сделать до&nbsp;первого экрана.</p>
-				</div>
-
-				<p><i>Проектная работа первой ступени Школы дизайнеров Бюро Горбунова.</i></p>
-
 			</div>
-			<nav class="project-page-nav mb50">
-				<a href="../index.html#web" class="project-page-nav-link">← Все проекты</a>
-			</nav>
+			<div class="work-thumb-wrap img-border mt50">
+				<img src="../images/fragile/v3-calc.webp" class="work-thumb" alt="Экран расчёта стоимости Fragile Express">
+			</div>
+			<p class="image-caption">Экран расчёта после теста: цена, правило доплаты и&nbsp;страховка видны до&nbsp;того, как человек начал оформление.</p>
+
+			<!-- ПРОБЛЕМА -->
+			<p class="stepheading-badge">ПРОБЛЕМА</p>
+			<h2 class="step-heading">Цена на&nbsp;сайте&nbsp;— ещё не&nbsp;цена</h2>
+			<div class="step-desc">
+				<p>Сервисы доставки показывают сумму на&nbsp;сайте, но&nbsp;не&nbsp;обещают её. В&nbsp;пункте приёма посылку перевешивают, добавляют упаковку, и&nbsp;сумма растёт. На&nbsp;сколько&nbsp;— человек узнаёт уже у&nbsp;стойки, когда отказаться неудобно.</p>
+				<p>С&nbsp;хрупким хуже: упаковку и&nbsp;страховку тоже часто решают на&nbsp;месте. Я&nbsp;прочитал отзывы о&nbsp;СДЭК, Почте России и&nbsp;Яндекс Доставке. Массовой эту проблему не&nbsp;назову, но&nbsp;она повторяется у&nbsp;разных сервисов и&nbsp;бьёт по&nbsp;доверию в&nbsp;самый неприятный момент&nbsp;— при оплате.</p>
+			</div>
+			<div class="work-thumb-wrap img-border">
+				<img src="../images/fragile/reviews.webp" class="work-thumb" alt="Отзывы о сервисах доставки: цена выросла при сдаче посылки">
+			</div>
+			<p class="image-caption">Отзывы о&nbsp;СДЭК и&nbsp;Яндекс Доставке. Сумма при сдаче выросла в&nbsp;два-три раза по&nbsp;сравнению с&nbsp;расчётом на&nbsp;сайте: пересчитали вес, поменяли коробку, добавили упаковку.</p>
+			<div class="step-desc fe-goal">
+				<p><span class="p-accent">Цель.</span> Сделать цену обещанием: до&nbsp;оплаты человек знает, сколько заплатит в&nbsp;худшем случае и&nbsp;почему.</p>
+			</div>
+
+			<!-- ИССЛЕДОВАНИЕ -->
+			<p class="stepheading-badge">ИССЛЕДОВАНИЕ</p>
+			<h2 class="step-heading">Предупреждение есть, обещания нет</h2>
+			<div class="step-desc">
+				<p>Я&nbsp;прошёл оформление посылки на&nbsp;сайтах СДЭК, Почты России и&nbsp;Яндекс Доставки и&nbsp;разобрал каждый шаг: где появляется цена, раскрыт ли&nbsp;её&nbsp;состав, предупреждают ли&nbsp;о&nbsp;пересчёте и&nbsp;где цена становится окончательной.</p>
+			</div>
+			<div class="flow-scroll">
+				<img src="../images/fragile/bench-flows.webp" class="flow-image" alt="Флоу оформления посылки в СДЭК, Почте России и Яндекс Доставке">
+			</div>
+			<p class="image-caption">Три флоу оформления, листаются вбок. Метками отмечено, где цена появляется впервые, где о&nbsp;пересчёте предупреждают и&nbsp;где цена фиксируется&nbsp;— у&nbsp;всех трёх только при сдаче посылки.</p>
+			<div class="work-thumb-wrap img-border fe-mt">
+				<img src="../images/fragile/bench-price.webp" class="work-thumb" alt="Сравнение панелей расчёта цены у конкурентов">
+			</div>
+			<p class="image-caption">Сравнение панелей с&nbsp;ценой. Состав раскрывают двое из&nbsp;трёх, о&nbsp;пересчёте предупреждают двое, сумму возможной доплаты не&nbsp;называет никто.</p>
+			<div class="step-desc">
+				<p>Лучше всех цену раскрывает Почта: каждая допуслуга видна строкой, о&nbsp;пересчёте предупреждают трижды. Но&nbsp;ни&nbsp;один сервис не&nbsp;говорит, на&nbsp;сколько может вырасти цена и&nbsp;от&nbsp;чего это зависит. Эту пустую колонку я&nbsp;и&nbsp;взял в&nbsp;работу.</p>
+			</div>
+
+			<!-- РЕШЕНИЕ -->
+			<p class="stepheading-badge">РЕШЕНИЕ</p>
+			<h2 class="step-heading">Цена с&nbsp;правилом вместо цены с&nbsp;оговоркой</h2>
+			<div class="step-desc">
+				<p>Совсем убрать пересчёт нельзя: курьер всё равно взвесит посылку. Зато можно заранее сказать, по&nbsp;какому правилу и&nbsp;на&nbsp;сколько может вырасти цена, и&nbsp;не&nbsp;списывать ни&nbsp;рубля без согласия. На&nbsp;этом построены пять решений.</p>
+				<p class="stepheading-badge">01</p>
+				<p class="p-heading">Размер по&nbsp;упаковке, а&nbsp;не&nbsp;по&nbsp;весу на&nbsp;глаз</p>
+				<p>Пять размеров XS–XL&nbsp;соответствуют пенопакетам, в&nbsp;которые курьер упакует посылку. Человек не&nbsp;знает вес своей вазы, но&nbsp;знает, что это ваза,&nbsp;— поэтому размер подбирается по&nbsp;вещи.</p>
+				<p class="stepheading-badge">02</p>
+				<p class="p-heading">Правило доплаты рядом с&nbsp;ценой</p>
+				<p>Под суммой сразу написано, сколько добавится, если посылка окажется тяжелее. Худший случай виден до&nbsp;оформления.</p>
+				<p class="stepheading-badge">03</p>
+				<p class="p-heading">Точный вес фиксирует цену</p>
+				<p>Кто взвесил посылку и&nbsp;указал размеры, получает зафиксированную цену. В&nbsp;пределах допуска она не&nbsp;изменится.</p>
+				<p class="stepheading-badge">04</p>
+				<p class="p-heading">Доплата только с&nbsp;согласия</p>
+				<p>Курьер взвешивает посылку при человеке, запрос на&nbsp;доплату приходит в&nbsp;телефон. Без подтверждения ничего не&nbsp;списывается.</p>
+				<p class="stepheading-badge">05</p>
+				<p class="p-heading">Отказ без сюрпризов</p>
+				<p>Сколько вернут при отказе и&nbsp;сколько удержат за&nbsp;выезд курьера, известно ещё до&nbsp;оплаты.</p>
+			</div>
+			<div class="work-thumb-wrap img-border">
+				<img src="../images/fragile/own-flow.webp" class="work-thumb" alt="Пользовательский флоу Fragile Express">
+			</div>
+			<p class="image-caption">Флоу Fragile Express: от&nbsp;расчёта до&nbsp;отслеживания. Цена видна с&nbsp;первого шага, а&nbsp;запрос на&nbsp;доплату вынесен на&nbsp;телефон&nbsp;— человек решает, пока курьер рядом.</p>
+			<div class="flow-scroll fe-mt">
+				<img src="../images/fragile/mob-flow.webp" class="flow-image fe-tall" alt="Мобильный сценарий запроса на доплату">
+			</div>
+			<p class="image-caption">Курьер у&nbsp;двери: пуш, запрос на&nbsp;доплату, подтверждение отказа, доплата прошла, время вышло. Каждый экран отвечает на&nbsp;два вопроса: сколько и&nbsp;почему.</p>
+
+			<!-- ГИПОТЕЗЫ -->
+			<p class="stepheading-badge">ГИПОТЕЗЫ</p>
+			<h2 class="step-heading">Семь гипотез с&nbsp;порогом, записанным заранее</h2>
+			<div class="step-desc">
+				<p>На&nbsp;каждое ключевое решение&nbsp;— гипотеза. Порог успеха я&nbsp;записал до&nbsp;первого интервью, чтобы потом не&nbsp;подгонять выводы под результат.</p>
+			</div>
+			<table class="fe-table">
+				<thead>
+				<tr><th>#</th><th>Гипотеза</th><th>Подтвердилась, если</th></tr>
+				</thead>
+				<tbody>
+				<tr><td>H1</td><td>По&nbsp;правилу под итогом человек сам считает цену в&nbsp;худшем случае</td><td>4&nbsp;из&nbsp;5 называют +150&nbsp;₽ за&nbsp;посылку 8&nbsp;кг</td></tr>
+				<tr><td>H2</td><td>Подсказка «Подобрали M&nbsp;для вазы» помогает выбрать размер без рулетки</td><td>4&nbsp;из&nbsp;5 выбирают M&nbsp;сами</td></tr>
+				<tr><td>H3</td><td>Кому нужна гарантия цены, находит «Знаю точный вес»</td><td>4&nbsp;из&nbsp;5 находят без подсказки</td></tr>
+				<tr><td>H4</td><td>Разбивка и&nbsp;правило дают уверенность, что сумма не&nbsp;вырастет</td><td>Средняя оценка 4&nbsp;из&nbsp;5 и&nbsp;выше</td></tr>
+				<tr><td>H5</td><td>Запрос на&nbsp;доплату понятен без звонка в&nbsp;поддержку</td><td>4&nbsp;из&nbsp;5 называют причину и&nbsp;сумму</td></tr>
+				<tr><td>H6</td><td>Удержание 200&nbsp;₽ при отказе не&nbsp;воспринимается как скрытый платёж</td><td>4&nbsp;из&nbsp;5 называют возврат, 3&nbsp;из&nbsp;5 считают удержание честным</td></tr>
+				<tr><td>H7</td><td>Страховку находят и&nbsp;понимают, как она меняет цену</td><td>4&nbsp;из&nbsp;5 добавляют сами</td></tr>
+				</tbody>
+			</table>
+
+			<!-- ТЕСТ -->
+			<p class="stepheading-badge">ТЕСТИРОВАНИЕ</p>
+			<h2 class="step-heading">Пять человек, четыре задания, кликабельный прототип</h2>
+			<div class="step-desc">
+				<p>Модерируемые интервью по&nbsp;видеосвязи, от&nbsp;20&nbsp;минут до&nbsp;часа. Все участники отправляли посылки в&nbsp;другой город за&nbsp;последний год: через СДЭК, Яндекс, Почту России и&nbsp;доставку Авито. Перед основными интервью&nbsp;— пилот, после которого я&nbsp;поправил четыре места в&nbsp;прототипе.</p>
+				<p>Задания шли по&nbsp;одной истории: оформить отправку вазы за&nbsp;40&nbsp;000&nbsp;₽ с&nbsp;бюджетом 1&nbsp;500&nbsp;₽, посчитать цену, если ваза весит 8&nbsp;кг, решить, что делать с&nbsp;запросом на&nbsp;доплату, когда курьер у&nbsp;двери, и&nbsp;найти посылку и&nbsp;итоговую сумму в&nbsp;отслеживании.</p>
+			</div>
+			<div class="fe-stats">
+				<div><div class="fe-stat-num">5</div><div class="fe-stat-label">участников, двое&nbsp;— глубинные интервью по&nbsp;часу</div></div>
+				<div><div class="fe-stat-num">3&nbsp;из&nbsp;7</div><div class="fe-stat-label">гипотез подтвердились</div></div>
+				<div><div class="fe-stat-num">5&nbsp;из&nbsp;5</div><div class="fe-stat-label">нашли посылку и&nbsp;итоговую сумму</div></div>
+				<div><div class="fe-stat-num">13</div><div class="fe-stat-label">правок в&nbsp;макетах по&nbsp;итогам</div></div>
+			</div>
+			<table class="fe-table">
+				<thead>
+				<tr><th>Гипотеза</th><th>Результат</th><th>Итог</th></tr>
+				</thead>
+				<tbody>
+				<tr><td>H1. Правило доплаты</td><td>2&nbsp;из&nbsp;4 назвали +150&nbsp;₽, двое насчитали +300&nbsp;₽</td><td class="fe-no">Нет</td></tr>
+				<tr><td>H2. Размер по&nbsp;вещи</td><td>5&nbsp;из&nbsp;5 выбрали M&nbsp;сами</td><td class="fe-yes">Да</td></tr>
+				<tr><td>H3. Точный вес</td><td>3&nbsp;из&nbsp;5 нашли без подсказки</td><td class="fe-no">Нет</td></tr>
+				<tr><td>H4. Уверенность в&nbsp;цене</td><td>Средняя оценка 4,1: 5, 4, 5 и&nbsp;2,5</td><td class="fe-half">С&nbsp;оговоркой</td></tr>
+				<tr><td>H5. Запрос на&nbsp;доплату</td><td>4&nbsp;из&nbsp;4 назвали причину и&nbsp;150&nbsp;₽</td><td class="fe-yes">Да</td></tr>
+				<tr><td>H6. Удержание 200&nbsp;₽</td><td>Честным считают 3&nbsp;из&nbsp;4, но&nbsp;возврат сами назвали только 2&nbsp;из&nbsp;4</td><td class="fe-half">Наполовину</td></tr>
+				<tr><td>H7. Страховка</td><td>3&nbsp;из&nbsp;5 добавили сами, двое не&nbsp;поняли «+400&nbsp;₽»</td><td class="fe-no">Нет</td></tr>
+				</tbody>
+			</table>
+			<p class="fe-note">У&nbsp;одного участника не&nbsp;записался звук, поэтому по&nbsp;H1, H4, H5 и&nbsp;H6 база&nbsp;— четыре человека.</p>
+			<div class="fe-video">
+				<video class="work-thumb img-border" controls preload="none" playsinline poster="../images/fragile/clip-confidence-poster.webp">
+					<source src="../images/fragile/clip-confidence.mp4" type="video/mp4">
+				</video>
+			</div>
+			<p class="image-caption">Участник&nbsp;5 ставит уверенности в&nbsp;цене 2,5 из&nbsp;5 из-за пункта про отказ от&nbsp;доплаты, а&nbsp;потом объясняет почему: весы у&nbsp;курьера могут показать другое, и&nbsp;за&nbsp;несогласие придётся заплатить 200&nbsp;₽. Минута, запись с&nbsp;согласия участника.</p>
+			<div class="fe-quotes">
+				<blockquote class="fe-quote">«Вот тут мне и&nbsp;могут накрутить: за&nbsp;каждый начатый килограмм»<cite>Участник 4, про правило доплаты</cite></blockquote>
+				<blockquote class="fe-quote">«Всё, что касается денег, должно быть визуально видно»<cite>Участник 4, про правила под итогом</cite></blockquote>
+				<blockquote class="fe-quote">«Курьер стоит, смотрит на&nbsp;меня, а&nbsp;мне пишут: решите за&nbsp;10&nbsp;минут»<cite>Участник 5, про запрос на&nbsp;доплату</cite></blockquote>
+				<blockquote class="fe-quote">«У&nbsp;меня нет ощущения, что с&nbsp;меня больше денег снимут»<cite>Участник 4, в&nbsp;финале интервью</cite></blockquote>
+			</div>
+
+			<!-- ЧТО ПОПРАВИЛ -->
+			<p class="stepheading-badge">ЧТО ПОПРАВИЛ</p>
+			<h2 class="step-heading">Три гипотезы не&nbsp;подтвердились&nbsp;— из&nbsp;них и&nbsp;выросли правки</h2>
+			<div class="step-desc">
+				<p>Разбивка цены была в&nbsp;макетах с&nbsp;первой версии, и&nbsp;всё равно двое из&nbsp;четырёх насчитали лишнее. Доверие держится не&nbsp;на&nbsp;самой разбивке, а&nbsp;на&nbsp;формулировках правил и&nbsp;на&nbsp;том, где они стоят. Ниже&nbsp;— главные правки, по&nbsp;три строки на&nbsp;каждую.</p>
+			</div>
+
+			<p class="stepheading-badge">01</p>
+			<p class="p-heading">Правило доплаты</p>
+			<dl class="fe-fix">
+				<dt>Увидел</dt><dd>Двое из&nbsp;четырёх насчитали за&nbsp;8&nbsp;кг&nbsp;+300&nbsp;₽ вместо +150.</dd>
+				<dt>Почему это проблема</dt><dd>«Каждый начатый килограмм» читается двояко, и&nbsp;это ровно то&nbsp;место, где человек боится переплатить. Правила про деньги стояли мелким текстом под суммой.</dd>
+				<dt>Что поменял</dt><dd>«+150&nbsp;₽ за&nbsp;каждый килограмм сверх 7» и&nbsp;пример на&nbsp;границе: 7,1–8&nbsp;кг&nbsp;— +150&nbsp;₽, 8,1–9&nbsp;кг&nbsp;— +300&nbsp;₽. Всё про изменение цены собрал в&nbsp;отдельный блок в&nbsp;рамке.</dd>
+			</dl>
+			<div class="fe-ba">
+				<div><p class="fe-ba-label">До</p><img src="../images/fragile/ba-rule-before.webp" class="work-thumb img-border" alt="Правило доплаты до теста"></div>
+				<div><p class="fe-ba-label">После</p><img src="../images/fragile/ba-rule-after.webp" class="work-thumb img-border" alt="Блок «Когда цена может измениться» после теста"></div>
+			</div>
+
+			<p class="stepheading-badge">02</p>
+			<p class="p-heading">Страховка</p>
+			<dl class="fe-fix">
+				<dt>Увидел</dt><dd>Двое из&nbsp;пяти не&nbsp;добавили страховку сами. Один решил, что «+400&nbsp;₽» прибавится к&nbsp;оценке посылки, а&nbsp;не&nbsp;к&nbsp;цене доставки.</dd>
+				<dt>Почему это проблема</dt><dd>Человек не&nbsp;понимает, сколько платит за&nbsp;страховку,&nbsp;— та&nbsp;же&nbsp;непрозрачность, с&nbsp;которой мы&nbsp;боремся.</dd>
+				<dt>Что поменял</dt><dd>На&nbsp;кнопке&nbsp;— цена страховки, в&nbsp;подсказке&nbsp;— что она прибавится к&nbsp;доставке, в&nbsp;итоге&nbsp;— строка «Страховка на&nbsp;40&nbsp;000&nbsp;₽ (1%)».</dd>
+			</dl>
+			<div class="fe-ba">
+				<div><p class="fe-ba-label">До</p><img src="../images/fragile/ba-ins-before.webp" class="work-thumb img-border" alt="Поле страховки до теста"></div>
+				<div><p class="fe-ba-label">После</p><img src="../images/fragile/ba-ins-after.webp" class="work-thumb img-border" alt="Поле страховки после теста"></div>
+			</div>
+
+			<p class="stepheading-badge">03</p>
+			<p class="p-heading">Состав цены и&nbsp;срок</p>
+			<dl class="fe-fix">
+				<dt>Увидел</dt><dd>Строка «Расстояние (1&nbsp;783&nbsp;км)» наводила на&nbsp;мысль, что платишь за&nbsp;километры. Упаковка отдельной строкой раздражала: «плачу за&nbsp;то, что нельзя убрать». Срок «2&nbsp;дня + 2&nbsp;дня» путал.</dd>
+				<dt>Почему это проблема</dt><dd>Каждая непонятная строка&nbsp;— повод заподозрить накрутку. А&nbsp;пятый участник назвал главным поводом выбрать сервис то, что курьер сам упакует посылку,&nbsp;— и&nbsp;не&nbsp;заметил, что так уже есть.</dd>
+				<dt>Что поменял</dt><dd>«Межгород» вместо километров, упаковка вошла в&nbsp;тариф, вместо срока&nbsp;— дата прибытия. «Курьер сам упакует посылку» вынес в&nbsp;преимущества.</dd>
+			</dl>
+			<div class="fe-video">
+				<video class="work-thumb img-border" controls preload="none" playsinline poster="../images/fragile/clip-packing-poster.webp">
+					<source src="../images/fragile/clip-packing.mp4" type="video/mp4">
+				</video>
+			</div>
+			<p class="image-caption">«Если бы курьер сам её&nbsp;упаковал&nbsp;— я&nbsp;бы точно использовал». Участник&nbsp;5 называет главной ценностью то, что в&nbsp;сервисе уже есть, но&nbsp;не&nbsp;считывалось. 49&nbsp;секунд.</p>
+
+			<div class="fe-ba">
+				<div><p class="fe-ba-label">До</p><img src="../images/fragile/ba-calc-before.webp" class="work-thumb img-border" alt="Расчёт стоимости до теста"></div>
+				<div><p class="fe-ba-label">После</p><img src="../images/fragile/ba-calc-after.webp" class="work-thumb img-border" alt="Расчёт стоимости после теста"></div>
+			</div>
+
+			<p class="stepheading-badge">04</p>
+			<p class="p-heading">Доплата с&nbsp;телефона</p>
+			<dl class="fe-fix">
+				<dt>Увидел</dt><dd>«Курьер стоит и&nbsp;смотрит»&nbsp;— 10&nbsp;минут на&nbsp;решение мало, сумма возврата написана мелко внизу. Оба участника глубинных интервью сами предложили сменить тариф вместо доплаты за&nbsp;килограммы.</dd>
+				<dt>Почему это проблема</dt><dd>В&nbsp;момент стресса человек не&nbsp;будет сравнивать варианты, а&nbsp;без понятного возврата отказ кажется потерей денег.</dd>
+				<dt>Что поменял</dt><dd>30&nbsp;минут и&nbsp;текст о&nbsp;том, что будет, когда время выйдет. Сумма возврата крупно. Сервис сам выбирает дешёвый вариант&nbsp;— доплату за&nbsp;вес или переход на&nbsp;тариф L&nbsp;— и&nbsp;объясняет выбор. Цена меняется только после нажатия, отказ остался второстепенной кнопкой.</dd>
+			</dl>
+			<div class="fe-video">
+				<video class="work-thumb img-border" controls preload="none" playsinline poster="../images/fragile/clip-courier-poster.webp">
+					<source src="../images/fragile/clip-courier.mp4" type="video/mp4">
+				</video>
+			</div>
+			<p class="image-caption">Участник&nbsp;5 получает запрос на&nbsp;доплату, пока курьер стоит рядом. 50&nbsp;секунд: отсюда выросли 30&nbsp;минут на&nbsp;решение и&nbsp;текст о&nbsp;том, что будет, когда время выйдет.</p>
+
+			<div class="flow-scroll">
+				<img src="../images/fragile/ba-surcharge.webp" class="flow-image fe-tall" alt="Экран запроса на доплату до и после теста">
+			</div>
+			<p class="image-caption">Слева&nbsp;— до&nbsp;теста. В&nbsp;центре&nbsp;— перевес 0,6&nbsp;кг: доплата за&nbsp;килограмм дешевле тарифа L. Справа&nbsp;— перевес 2&nbsp;кг: дешевле перейти на&nbsp;L, и&nbsp;сервис предлагает именно это.</p>
+
+			<p class="stepheading-badge">05</p>
+			<p class="p-heading">Точный вес</p>
+			<dl class="fe-fix">
+				<dt>Увидел</dt><dd>Только трое из&nbsp;пяти нашли блок сам. С&nbsp;экрана оплаты нельзя было вернуться к&nbsp;расчёту. Путали, где длина, а&nbsp;где ширина. Допуск 100&nbsp;г&nbsp;бесполезен с&nbsp;бытовыми весами.</dd>
+				<dt>Почему это проблема</dt><dd>Это единственный способ зафиксировать цену, и&nbsp;он&nbsp;должен находиться без подсказки.</dd>
+				<dt>Что поменял</dt><dd>Подписи над полями, допуск 300&nbsp;г, кликабельные шаги оформления. И&nbsp;исправил ошибку прототипа: в&nbsp;ветке точного веса пропадала страховка, а&nbsp;итог не&nbsp;сходился со&nbsp;строками.</dd>
+			</dl>
+			<div class="fe-ba">
+				<div><p class="fe-ba-label">Ввод на&nbsp;главной</p><img src="../images/fragile/exact-form.webp" class="work-thumb img-border" alt="Поля точного веса и размеров"></div>
+				<div><p class="fe-ba-label">Цена зафиксирована</p><img src="../images/fragile/v3-exact.webp" class="work-thumb img-border" alt="Расчёт с зафиксированной ценой"></div>
+			</div>
+
+			<p class="stepheading-badge">06</p>
+			<p class="p-heading">Отслеживание</p>
+			<dl class="fe-fix">
+				<dt>Увидел</dt><dd>Строка «Доплата за&nbsp;вес» стояла без объяснения, а&nbsp;пояснение висело отдельно ниже итога. Участник-продавец с&nbsp;Авито заметил: ссылку отслеживания он&nbsp;отправляет покупателю, и&nbsp;тому тоже нужно понять, за&nbsp;что 150&nbsp;₽.</dd>
+				<dt>Почему это проблема</dt><dd>Отслеживание читает не&nbsp;только отправитель. Непонятная доплата у&nbsp;получателя&nbsp;— повод для спора.</dd>
+				<dt>Что поменял</dt><dd>Пояснение прямо под строкой доплаты, время у&nbsp;статуса «В&nbsp;пути», тег «обновлено 10&nbsp;минут назад» на&nbsp;весь статус. Убрал из&nbsp;маршрута промежуточный город, которого не&nbsp;было в&nbsp;статусах.</dd>
+			</dl>
+			<div class="fe-ba fe-narrow">
+				<div><p class="fe-ba-label">До</p><img src="../images/fragile/ba-track-before.webp" class="work-thumb img-border" alt="Итог заказа в отслеживании до теста"></div>
+				<div><p class="fe-ba-label">После</p><img src="../images/fragile/ba-track-after.webp" class="work-thumb img-border" alt="Итог заказа в отслеживании после теста"></div>
+			</div>
+			<div class="step-desc fe-mt">
+				<p>Мелкие правки: правая колонка с&nbsp;итогом и&nbsp;кнопкой оплаты закреплена при скролле&nbsp;— пятый участник прокручивал длинную форму наверх, чтобы проверить сумму. Ссылка на&nbsp;условия доставки стала ссылкой, в&nbsp;уведомлении и&nbsp;на&nbsp;экране отказа&nbsp;— те&nbsp;же&nbsp;30&nbsp;минут и&nbsp;тариф L.</p>
+			</div>
+			<div class="works-grid">
+				<div class="work-thumb-wrap">
+					<img src="../images/fragile/v3-payment.webp" class="work-thumb img-border" alt="Экран оплаты после теста">
+					<p class="image-caption">Оплата: тот же&nbsp;состав цены и&nbsp;правила, что на&nbsp;расчёте. Сумма не&nbsp;меняется от&nbsp;экрана к&nbsp;экрану.</p>
+				</div>
+				<div class="work-thumb-wrap">
+					<img src="../images/fragile/v3-track.webp" class="work-thumb img-border" alt="Экран отслеживания после теста">
+					<p class="image-caption">Отслеживание: где посылка, когда приедет и&nbsp;из&nbsp;чего сложились 1&nbsp;600&nbsp;₽.</p>
+				</div>
+			</div>
+
+			<!-- ОСТАЛЬНОЙ СЕРВИС -->
+			<p class="stepheading-badge">ОСТАЛЬНОЙ СЕРВИС</p>
+			<h2 class="step-heading">Состояния, ветки и&nbsp;повторные сценарии</h2>
+			<div class="step-desc">
+				<p>Цена&nbsp;— главное, но&nbsp;не&nbsp;единственное место, где сервис может подвести. Каждый экран я&nbsp;проектировал вместе с&nbsp;состояниями: загрузка, ошибка, недоступный курьер, нет отделения рядом, платёж не&nbsp;прошёл. Ни&nbsp;одно из&nbsp;них не&nbsp;обрывает сценарий и&nbsp;не&nbsp;теряет введённые данные.</p>
+			</div>
+			<div class="flow-scroll">
+				<img src="../images/fragile/calc-states.webp" class="flow-image" alt="Состояния экрана расчёта">
+			</div>
+			<p class="image-caption">Расчёт: загрузка, курьер недоступен в&nbsp;районе, ошибка сервиса. Когда курьера нет, вместо тупика&nbsp;— отделение рядом с&nbsp;новой ценой.</p>
+			<div class="works-grid fe-mt">
+				<div class="work-thumb-wrap">
+					<img src="../images/fragile/checkout-point.webp" class="work-thumb img-border" alt="Оформление с отправкой из отделения">
+					<p class="image-caption">Оформление через отделение: карта и&nbsp;список пунктов вместо адреса. Итог справа пересчитан под выбранный способ.</p>
+				</div>
+				<div class="work-thumb-wrap">
+					<img src="../images/fragile/checkout-error.webp" class="work-thumb img-border" alt="Ошибки в форме оформления">
+					<p class="image-caption">Ошибки появляются после потери фокуса и&nbsp;объясняют, что исправить. Внизу&nbsp;— сводка всех ошибок, в&nbsp;шагах&nbsp;— отметка на&nbsp;проблемном.</p>
+				</div>
+			</div>
+			<div class="works-grid fe-mt">
+				<div class="work-thumb-wrap">
+					<img src="../images/fragile/payment-loading.webp" class="work-thumb img-border" alt="Обработка платежа">
+					<p class="image-caption">Обработка платежа: сумма к&nbsp;списанию и&nbsp;карта перед глазами.</p>
+				</div>
+				<div class="work-thumb-wrap">
+					<img src="../images/fragile/payment-error.webp" class="work-thumb img-border" alt="Ошибка оплаты">
+					<p class="image-caption">Платёж не&nbsp;прошёл: данные заказа на&nbsp;месте, можно повторить или выбрать другой способ.</p>
+				</div>
+			</div>
+			<div class="work-thumb-wrap img-border fe-mt">
+				<img src="../images/fragile/v3-success.webp" class="work-thumb" alt="Заказ принят">
+			</div>
+			<p class="image-caption">После оплаты экран отвечает на&nbsp;вопрос «что дальше»: когда приедет курьер, как подготовить вещь и&nbsp;что будет, если она окажется тяжелее.</p>
+			<div class="works-grid fe-mt">
+				<div class="work-thumb-wrap">
+					<img src="../images/fragile/my-packs.webp" class="work-thumb img-border" alt="Личный кабинет: мои отправления">
+					<p class="image-caption">Личный кабинет: активные и&nbsp;прошлые отправления, повтор заказа в&nbsp;одну кнопку.</p>
+				</div>
+				<div class="work-thumb-wrap">
+					<img src="../images/fragile/cancel-modal.webp" class="work-thumb img-border" alt="Подтверждение отмены отправки">
+					<p class="image-caption">Отмену нельзя откатить, поэтому сумма возврата и&nbsp;срок видны до&nbsp;нажатия.</p>
+				</div>
+			</div>
+			<div class="works-grid fe-mt">
+				<div class="work-thumb-wrap">
+					<img src="../images/fragile/design-sys.webp" class="work-thumb img-border" alt="Дизайн-система: цвета, типографика, сетка, кнопки">
+					<p class="image-caption">Дизайн-система: цвета, типографика, сетка и&nbsp;кнопки. В&nbsp;Figma всё собрано в&nbsp;переменные и&nbsp;текстовые стили.</p>
+				</div>
+				<div class="work-thumb-wrap">
+					<img src="../images/fragile/components.webp" class="work-thumb img-border" alt="Продуктовые компоненты">
+					<p class="image-caption">Продуктовые компоненты: выбор временного слота и&nbsp;сохранённые адреса.</p>
+				</div>
+			</div>
+
+			<!-- ВЫВОДЫ -->
+			<p class="stepheading-badge">ВЫВОДЫ</p>
+			<h2 class="step-heading">Что дал тест</h2>
+			<div class="step-desc">
+				<p><span class="p-accent">Прозрачная цена&nbsp;— это формулировки, а&nbsp;не&nbsp;таблица.</span> Разбивка была в&nbsp;макетах с&nbsp;самого начала, но&nbsp;ломалось всё на&nbsp;словах: «начатый килограмм», «+400&nbsp;₽», «расстояние». Именно в&nbsp;этих местах люди начинали подозревать подвох.</p>
+				<p><span class="p-accent">Длинные интервью окупаются.</span> Почти все правки пришли из&nbsp;двух часовых разговоров, где участники сами предлагали решения&nbsp;— например, сменить тариф вместо доплаты.</p>
+				<p><span class="p-accent">Ограничения.</span> У&nbsp;одного участника не&nbsp;записался звук, время решения по&nbsp;доплате я&nbsp;не&nbsp;замерял, цены тарифов условные. Онбординг и&nbsp;регистрацию не&nbsp;проектировал.</p>
+				<p><span class="p-accent">Что дальше.</span> Второй раунд теста на&nbsp;новых макетах с&nbsp;теми же&nbsp;заданиями&nbsp;— чтобы проверить, подтвердятся ли&nbsp;H1, H3 и&nbsp;H7 после правок.</p>
+			</div>
+
+			<p><i>Курсовая первой ступени Школы дизайнеров Бюро Горбунова, переработанная в&nbsp;2026&nbsp;году.</i></p>
+
 		</div>
+		<nav class="project-page-nav mb50">
+			<a href="../index.html#web" class="project-page-nav-link">← Все проекты</a>
+		</nav>
 	</div>
+</div>
 </body>
 </html>
